@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1115" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Échecs" />
+    <meta name="description" content="Jeu d'échecs interactif : règles complètes, contre l'ordinateur, historique des coups." />
+    <title>Échecs — jeu interactif</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <div class="brand">
+          <span class="brand__logo" aria-hidden="true">♞</span>
+          <div class="brand__text">
+            <h1>Échecs</h1>
+            <p id="status" class="status" aria-live="polite">Au tour des blancs</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button id="undo" class="button" type="button" title="Annuler le dernier coup (Ctrl+Z)">
+            <span aria-hidden="true">↶</span> Annuler
+          </button>
+          <button id="redo" class="button" type="button" title="Rétablir le coup annulé (Ctrl+Y)">
+            <span aria-hidden="true">↷</span> Rétablir
+          </button>
+          <button id="flip" class="button" type="button" title="Retourner l'échiquier">
+            <span aria-hidden="true">⇅</span> Retourner
+          </button>
+          <button id="new-game" class="button button--primary" type="button">
+            <span aria-hidden="true">↺</span> Nouvelle partie
+          </button>
+        </div>
+      </header>
+
+      <section class="layout">
+        <div class="board-area">
+          <div id="board" class="board" role="grid" aria-label="Échiquier"></div>
+
+          <div id="promotion" class="promotion" role="dialog" aria-modal="true" aria-label="Choix de la pièce de promotion" hidden>
+            <p class="promotion__title">Promouvoir en</p>
+            <div id="promotion-choices" class="promotion__choices"></div>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <section class="card">
+            <h2 class="card__title">Mode de jeu</h2>
+
+            <div class="segmented" role="group" aria-label="Mode de jeu">
+              <button type="button" class="segmented__button is-active" data-mode="pvp">2 joueurs</button>
+              <button type="button" class="segmented__button" data-mode="pve">Contre l'IA</button>
+            </div>
+
+            <label class="field" id="player-color-field">
+              <span>Vous jouez</span>
+              <select id="player-color" class="select">
+                <option value="w">les blancs</option>
+                <option value="b">les noirs</option>
+              </select>
+            </label>
+
+            <label class="field" id="ai-level-field">
+              <span>Niveau de l'IA</span>
+              <select id="ai-level" class="select">
+                <option value="1">Débutant</option>
+                <option value="2" selected>Intermédiaire</option>
+                <option value="3">Confirmé</option>
+              </select>
+            </label>
+
+            <button id="sound" class="button button--ghost is-active" type="button" aria-pressed="true">
+              <span aria-hidden="true">🔊</span> Son activé
+            </button>
+          </section>
+
+          <section class="card">
+            <h2 class="card__title">Captures</h2>
+            <div class="captures">
+              <div class="captures__row">
+                <span class="captures__label">Blancs</span>
+                <span id="captures-white" class="captures__pieces">—</span>
+              </div>
+              <div class="captures__row">
+                <span class="captures__label">Noirs</span>
+                <span id="captures-black" class="captures__pieces">—</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card--moves">
+            <h2 class="card__title">Coups joués</h2>
+            <ol id="move-list" class="move-list"></ol>
+            <p id="move-list-empty" class="move-list__empty">Aucun coup joué pour l'instant.</p>
+          </section>
+
+          <section class="card card--help">
+            <h2 class="card__title">Aide</h2>
+            <ul class="help">
+              <li><strong>Cliquer</strong> une pièce puis une case pour jouer.</li>
+              <li><strong>Glisser-déposer</strong> une pièce sur une case.</li>
+              <li><strong>Flèches</strong> du clavier pour se déplacer, <strong>Entrée</strong> pour sélectionner.</li>
+              <li><strong>Échap</strong> annule la sélection.</li>
+            </ul>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="engine.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
